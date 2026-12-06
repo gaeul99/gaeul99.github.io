@@ -246,9 +246,8 @@ h2 { font-size: clamp(27px, 3.5vw, 40px); letter-spacing: -.045em; }
   background: #eeeee8; border-radius: 3px;
 }
 .project-preview img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.project-preview[href="#imleader"] img { object-position: center top; }
 .project-preview:hover img { transform: scale(1.025); }
-.project-preview.imleader-preview { background: #e8e6ee; padding: 5% 9% 0; }
-.project-preview.imleader-preview img { height: auto; border-radius: 5px 5px 0 0; }
 #work .project-content { display: flex; flex-direction: column; flex: 1; padding: 14px 0 0; }
 #work .project h3 { font-size: clamp(20px, 2.25vw, 27px); margin: 5px 0; }
 #work .project p { color: var(--muted); max-width: none; line-height: 1.6; }
@@ -343,7 +342,7 @@ h2 { font-size: clamp(27px, 3.5vw, 40px); letter-spacing: -.045em; }
   </div>
 </article>
 <article class="project">
-  <a class="project-preview imleader-preview" href="#imleader" aria-label="사출반장 자세히 보기">
+  <a class="project-preview" href="#imleader" aria-label="사출반장 자세히 보기">
     <img src="assets/imleader/tablet-home.png" alt="사출반장 태블릿 홈의 품질 지표와 보고 목록" width="1536" height="1350" loading="lazy" decoding="async">
   </a>
   <div class="project-content">
