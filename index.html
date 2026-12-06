@@ -176,9 +176,21 @@ section,.case-study,#work,#contact{scroll-margin-top:88px;}
 @media(max-width:700px){header.wrap{width:100%;padding-inline:16px;}section,.case-study,#work,#contact{scroll-margin-top:76px;}}
 </style>
 <style>
+#imleader .imleader-credit { padding: 14px 16px; border-left: 3px solid var(--accent); background: #f8f6f1; }
+#imleader .imleader-credit h3 { margin: 0 0 8px; font-size: 1rem; }
+#imleader .imleader-credit ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .875rem; }
+#imleader .imleader-credit strong { margin-right: 6px; color: var(--accent); }
+#imleader .imleader-credit-tag { display: table; margin-top: 5px; padding: 2px 7px; color: var(--accent); background: #e5ebe6; font-size: .8rem; }
+
 #imleader .imleader-shots,
 #imleader .imleader-stack,
 #imleader .imleader-flow { display: grid; gap: 14px; margin: 16px 0; }
+#imleader .imleader-credit { padding: 14px 16px; border-left: 3px solid var(--accent); background: #f8f6f1; }
+#imleader .imleader-credit h3 { margin: 0 0 8px; font-size: 1rem; }
+#imleader .imleader-credit ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .875rem; }
+#imleader .imleader-credit strong { margin-right: 6px; color: var(--accent); }
+#imleader .imleader-credit-tag { display: table; margin-top: 5px; padding: 2px 7px; color: var(--accent); background: #e5ebe6; font-size: .8rem; }
+
 #imleader .imleader-shots,
 #imleader .imleader-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #imleader .imleader-single { grid-template-columns: minmax(0, 720px); justify-content: center; }
@@ -267,6 +279,14 @@ section,.case-study,#work,#contact{scroll-margin-top:88px;}
     <p class="section-note">사출성형 현장을 위한 AI 품질 관리 서비스</p>
   </div>
   <p class="case-intro">현장 작업자와 관리자가 불량의 단서를 찾고, 조치 이력을 다음 근무자에게 전달하도록 설계한 팀 프로젝트입니다.</p>
+  <aside class="imleader-credit" aria-label="김가을의 프로젝트 기여">
+    <h3>김가을의 기여</h3>
+    <ul>
+      <li><strong>기획</strong> AI 불량 조사 흐름</li>
+      <li><strong>화면 설계</strong> 관리자 일정 상세·품질 리포트</li>
+      <li><strong>직접 구현</strong> 관리자 대시보드, 태블릿 AI 채팅·인수인계·보고 화면과 API 연동</li>
+    </ul>
+  </aside>
   <div aria-label="사출반장 프로젝트 상세 캐러셀" class="project-carousel" role="region" tabindex="0">
     <div class="carousel-controls">
       <button aria-label="이전 슬라이드" class="prev" type="button">←</button>
@@ -279,7 +299,7 @@ section,.case-study,#work,#contact{scroll-margin-top:88px;}
       <div class="imleader-shots imleader-single">
 <figure>
   <a href="assets/imleader/tablet-home.png" target="_blank" rel="noopener" aria-label="태블릿 홈 원본 이미지 열기"><img src="assets/imleader/tablet-home.png" alt="태블릿 홈 화면. 검사 건수와 불량률, 최근 보고와 인수인계를 한 화면에서 확인합니다." width="1536" height="1350" loading="lazy" decoding="async"></a>
-  <figcaption><strong>태블릿 홈</strong> · 검사 건수와 불량률, 최근 보고와 인수인계를 한 화면에서 확인합니다.</figcaption>
+  <figcaption><strong>태블릿 홈</strong> · 검사 건수와 불량률, 최근 보고와 인수인계를 한 화면에서 확인합니다.<span class="imleader-credit-tag">김가을 · 보고·인수인계 홈 카드 구현</span></figcaption>
 </figure>
 </div>
     </div>
@@ -297,11 +317,11 @@ section,.case-study,#work,#contact{scroll-margin-top:88px;}
       <div class="imleader-shots">
 <figure>
   <a href="assets/imleader/tablet-equipment.png" target="_blank" rel="noopener" aria-label="설비 현황 원본 이미지 열기"><img src="assets/imleader/tablet-equipment.png" alt="설비 현황 화면. 제품, 최근 사이클 시간, 기록 시각과 가동 상태를 설비별로 비교합니다." width="1536" height="1350" loading="lazy" decoding="async"></a>
-  <figcaption><strong>설비 현황</strong> · 제품, 최근 사이클 시간, 기록 시각과 가동 상태를 설비별로 비교합니다.</figcaption>
+  <figcaption><strong>설비 현황</strong> · 제품, 최근 사이클 시간, 기록 시각과 가동 상태를 설비별로 비교합니다.<span class="imleader-credit-tag">김가을 · 조회 화면 사용성 개선</span></figcaption>
 </figure>
 <figure>
   <a href="assets/imleader/tablet-handover.png" target="_blank" rel="noopener" aria-label="교대 인수인계 원본 이미지 열기"><img src="assets/imleader/tablet-handover.png" alt="교대 인수인계 화면. 이전 근무자의 조치와 남은 점검 사항을 보고, 확인 여부를 남깁니다." width="1536" height="1350" loading="lazy" decoding="async"></a>
-  <figcaption><strong>교대 인수인계</strong> · 이전 근무자의 조치와 남은 점검 사항을 보고, 확인 여부를 남깁니다.</figcaption>
+  <figcaption><strong>교대 인수인계</strong> · 이전 근무자의 조치와 남은 점검 사항을 보고, 확인 여부를 남깁니다.<span class="imleader-credit-tag">김가을 · 목록·상세 화면과 API 연동</span></figcaption>
 </figure>
 </div>
     </div>
@@ -310,7 +330,7 @@ section,.case-study,#work,#contact{scroll-margin-top:88px;}
       <div class="imleader-shots imleader-single">
 <figure>
   <a href="assets/imleader/tablet-chat.png" target="_blank" rel="noopener" aria-label="AI 현장 파트너 원본 이미지 열기"><img src="assets/imleader/tablet-chat.png" alt="AI 현장 파트너 화면. 최근 검사 불량을 질문하면 요약 답변과 근거가 된 검사·생산 기록이 표시됩니다." width="1536" height="1350" loading="lazy" decoding="async"></a>
-  <figcaption><strong>AI 현장 파트너</strong> · 최근 검사 불량을 질문하면 요약 답변과 근거가 된 검사·생산 기록이 표시됩니다.</figcaption>
+  <figcaption><strong>AI 현장 파트너</strong> · 최근 검사 불량을 질문하면 요약 답변과 근거가 된 검사·생산 기록이 표시됩니다.<span class="imleader-credit-tag">김가을 · 채팅 화면과 API 연동</span></figcaption>
 </figure>
 </div>
     </div>
@@ -328,11 +348,11 @@ section,.case-study,#work,#contact{scroll-margin-top:88px;}
       <div class="imleader-shots">
 <figure>
   <a href="assets/imleader/tablet-report-generate.png" target="_blank" rel="noopener" aria-label="자동 보고서 생성 원본 이미지 열기"><img src="assets/imleader/tablet-report-generate.png" alt="자동 보고서 생성 화면. 보고서 종류와 기간을 고르면 생성 요청을 접수합니다." width="1536" height="1350" loading="lazy" decoding="async"></a>
-  <figcaption><strong>자동 보고서 생성</strong> · 보고서 종류와 기간을 고르면 생성 요청을 접수합니다.</figcaption>
+  <figcaption><strong>자동 보고서 생성</strong> · 보고서 종류와 기간을 고르면 생성 요청을 접수합니다.<span class="imleader-credit-tag">김가을 · 생성 화면과 달력 UI 구현</span></figcaption>
 </figure>
 <figure>
   <a href="assets/imleader/tablet-report-detail.png" target="_blank" rel="noopener" aria-label="이상 보고 상세 원본 이미지 열기"><img src="assets/imleader/tablet-report-detail.png" alt="이상 보고 상세 화면. 설비 이상 내용과 후속 요청을 확인하고 PDF로 내려받을 수 있습니다." width="1536" height="1350" loading="lazy" decoding="async"></a>
-  <figcaption><strong>이상 보고 상세</strong> · 설비 이상 내용과 후속 요청을 확인하고 PDF로 내려받을 수 있습니다.</figcaption>
+  <figcaption><strong>이상 보고 상세</strong> · 설비 이상 내용과 후속 요청을 확인하고 PDF로 내려받을 수 있습니다.<span class="imleader-credit-tag">김가을 · 상세 화면 구현</span></figcaption>
 </figure>
 </div><ol class="imleader-flow">
 <li><strong>조건 선택</strong><span>보고서 종류·기간</span></li>
@@ -342,7 +362,7 @@ section,.case-study,#work,#contact{scroll-margin-top:88px;}
 </ol>
     </div>
     <div class="case-block detail-slide" hidden>
-      <h3>07. 기술 스택과 시스템 구성</h3>
+      <h3>07. 팀 프로젝트 기술 스택과 시스템 구성</h3>
       <div class="imleader-stack">
 <div><small>화면</small><strong>React 19 · TypeScript 5.7</strong><span>Vite 6 · React Router · pnpm<br>관리자 데스크톱과 현장 태블릿 UI</span></div>
 <div><small>API</small><strong>Python 3.14 · FastAPI</strong><span>Uvicorn · Pydantic Settings<br>설비·검사·보고·인수인계 요청 처리</span></div>
@@ -359,12 +379,14 @@ section,.case-study,#work,#contact{scroll-margin-top:88px;}
 </ol>
     </div>
     <div class="case-block detail-slide" hidden>
-      <h3>08. 담당 역할</h3>
+      <h3>08. 김가을의 기여</h3>
       <div class="imleader-stack imleader-roles">
-<div><small>서비스 기획</small><strong>AI 불량 조사</strong><span>유사 사례 검색, 증상 체크리스트, 불량 원인 후보 제안 기획</span></div>
-<div><small>화면 설계</small><strong>일정 상세 · 품질 리포트</strong><span>관리자가 확인할 정보와 화면 흐름 설계</span></div>
-<div><small>프론트엔드</small><strong>관리자 홈 · 대시보드</strong><span>홈 화면과 대시보드 인터랙션 구현</span></div>
-</div>
+        <div><small>서비스 기획</small><strong>AI 불량 조사 흐름</strong><span>유사 사례 검색, 증상 체크리스트 분석, 불량 원인 후보 제안을 기획했습니다.</span></div>
+        <div><small>화면 설계</small><strong>관리자 일정 상세 · 품질 리포트</strong><span>일정 상세와 품질 리포트 화면을 맡고, 리포트의 정보 배치와 상세 화면 이동을 개선했습니다.</span></div>
+        <div><small>프론트엔드 구현</small><strong>관리자 홈 · 대시보드</strong><span>관리자 홈과 대시보드의 인터랙션을 구현했습니다.</span></div>
+        <div><small>프론트엔드 구현</small><strong>태블릿 AI 채팅 · 인수인계</strong><span>채팅과 인수인계 목록·상세 화면을 구현하고 API를 연결했습니다. 태블릿 홈에 보고·인수인계 카드를 구성했습니다.</span></div>
+        <div><small>프론트엔드 구현</small><strong>태블릿 이상 보고 · 보고서 생성</strong><span>이상 보고 상세와 자동 보고서 생성 화면을 구현하고, 보고 목록 필터와 날짜 선택 UI를 개선했습니다.</span></div>
+      </div>
     </div>
     </div>
   </div>
