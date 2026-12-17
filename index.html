@@ -318,6 +318,23 @@ h2{font-size:clamp(26px,3vw,38px)}
 @media(max-width:420px){#work .projects,.case-study .process-grid{grid-template-columns:1fr}.project-preview{aspect-ratio:16/9}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<style id="fixed-contact-layout">
+:root{--footer-height:56px}
+body{padding-bottom:calc(var(--footer-height) + env(safe-area-inset-bottom,0px))}
+html{scroll-padding-bottom:calc(var(--footer-height) + env(safe-area-inset-bottom,0px) + 12px)}
+#about .about-profile{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;border-top:1px solid var(--line);margin-top:24px;padding-top:22px}
+#about .about-profile-heading h2{font-size:clamp(22px,2.4vw,32px);line-height:1.35}
+#about .contact-profile p{font-size:15px;line-height:1.75;margin:0 0 12px;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+#about .contact-strengths{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+#about .contact-strengths span{font-size:12px;border:1px solid var(--line);padding:5px 9px;color:var(--muted)}
+#contact.fixed-contact{position:fixed;inset:auto 0 0;z-index:1000;width:100%;margin:0;padding:0 0 env(safe-area-inset-bottom,0px);background:var(--paper);border-top:1px solid var(--line);color:var(--ink);display:block}
+#contact .footer-inner{min-height:var(--footer-height);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
+#contact .footer-copyright{font-size:11px;color:var(--muted)}
+#contact .footer-contact{display:flex;align-items:center;gap:12px}
+#contact .footer-contact .contact-email{margin:0;font-size:14px;font-weight:600;line-height:1.5;color:var(--accent)}
+@media(max-width:700px){#about .about-profile{grid-template-columns:1fr;gap:12px;margin-top:18px;padding-top:16px}#about .contact-profile p{font-size:14px}#contact .footer-contact{gap:7px}#contact .footer-contact .eyebrow{display:none}#contact .footer-contact .contact-email{font-size:13px}}
+@media(max-width:360px){#contact .footer-inner{flex-wrap:wrap;justify-content:center;gap:3px}#contact .footer-copyright{font-size:10px}}
+</style>
 </head>
 <body>
 <!-- 첫 번째 프로젝트는 실제 작업물이며 나머지 카드는 준비 중입니다. -->
@@ -327,7 +344,7 @@ h2{font-size:clamp(26px,3vw,38px)}
 <a href="#work">WORK</a>
 <a href="#about">ABOUT</a>
 <a href="#notes">NOTES</a>
-<a href="#contact">CONTACT</a>
+<a href="#contact" id="contact-nav">CONTACT</a>
 </nav>
 </header>
 <main id="top">
@@ -550,27 +567,17 @@ h2{font-size:clamp(26px,3vw,38px)}
 </div>
 </div>
 </div>
-</section>
-<section id="notes"><div class="section-head"><div><div class="eyebrow">03 / DESIGN FOUNDATION</div><h2>공간에서 경험으로</h2></div><p class="section-note">공간의 동선을 설계하듯, 사용자의 여정을 설계합니다.</p></div><p class="case-intro">공간의 구조와 동선을 설계하던 시선으로 디지털 제품의 사용자 여정을 설계합니다.</p></section>
-</div>
-<section class="contact" id="contact">
-<div class="wrap">
-<div class="eyebrow">04 / CONTACT</div>
-<h2>공간과 제품을 넘어<br/>사람의 경험을 설계합니다.</h2>
-<div class="contact-profile">
+<div class="about-profile"><div class="about-profile-heading"><h2>공간과 제품을 넘어<br/>사람의 경험을 설계합니다.</h2></div><div class="contact-profile">
 <p>건축공학을 공부하고 전시·실내디자인 분야에서 1년 1개월의 실무 경험을 쌓았습니다. 공간 도면과 제안서 작성부터 견적 산출, 발주 관리까지 경험하며 아이디어를 구체적인 결과물로 연결하는 역량을 길렀습니다.</p>
 <p>고객의 요구를 질문하고, 사용자의 관점에서 문제를 바라보며, 자료 조사와 분석을 통해 더 나은 방향을 찾습니다. 데이터 입력·검수와 AI 학습용 데이터 라벨링 경험을 바탕으로 디지털 영역에 대한 이해를 넓히고, 공모온 프로젝트를 통해 서비스 기획과 웹 구현에도 도전했습니다.</p>
 <p>새로운 환경에 유연하게 적응하고 맡은 일은 책임감 있게 마무리합니다. 물리적 공간과 디지털 공간의 경계를 넘어, 사람에게 필요한 경험을 기획하고 실현하는 기획자로 성장하고자 합니다.</p>
 <div class="contact-strengths" aria-label="핵심 강점"><span>사용자 중심 사고</span><span>분석과 탐구</span><span>실행력</span><span>적응력과 책임감</span></div>
-</div>
-<a class="contact-email" href="mailto:kkgee115@gmail.com" style="font-size:18px;font-weight:500">kkgee115@gmail.com</a>
-</div>
+</div></div>
 </section>
+<section id="notes"><div class="section-head"><div><div class="eyebrow">03 / DESIGN FOUNDATION</div><h2>공간에서 경험으로</h2></div><p class="section-note">공간의 동선을 설계하듯, 사용자의 여정을 설계합니다.</p></div><p class="case-intro">공간의 구조와 동선을 설계하던 시선으로 디지털 제품의 사용자 여정을 설계합니다.</p></section>
+</div>
 </main>
-<footer class="wrap">
-<span>© <span id="year"></span> KIM GAEUL</span>
-
-</footer>
+<footer id="contact" class="fixed-contact" aria-label="연락처"><div class="wrap footer-inner"><div class="footer-copyright"><span>© <span id="year"></span> KIM GAEUL</span></div><div class="footer-contact"><span class="eyebrow">CONTACT</span><a class="contact-email" href="mailto:kkgee115@gmail.com">kkgee115@gmail.com</a></div></div></footer>
 <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
@@ -595,5 +602,6 @@ document.querySelectorAll('.project-carousel').forEach(c=>{const progress=docume
  work.scrollIntoView({block:'start',behavior:'instant'});
  }));
 </script>
+<script>(()=>{const footer=document.getElementById('contact'),nav=document.getElementById('contact-nav'),email=footer.querySelector('.contact-email');if('ResizeObserver' in window){new ResizeObserver(()=>{const safe=parseFloat(getComputedStyle(footer).paddingBottom)||0;document.documentElement.style.setProperty('--footer-height',Math.ceil(footer.getBoundingClientRect().height-safe)+'px')}).observe(footer)}nav?.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();email.focus({preventScroll:true})})})();</script>
 </body>
 </html>
