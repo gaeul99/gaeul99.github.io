@@ -362,6 +362,32 @@ html.project-modal-open,html.project-modal-open body{overflow:hidden!important;o
 .project-modal .case-study>.section-head{margin-bottom:8px}
 @media(max-width:700px){.project-modal{width:calc(100% - 16px);height:calc(100dvh - 24px)}.modal-toolbar{padding:6px 12px}.modal-scroll{padding:0 12px 12px}.project-modal .case-study{padding-top:12px}}
 </style>
+<style id="modal-side-by-side">
+.project-modal{width:min(1440px,calc(100% - 32px));height:min(900px,calc(100dvh - 32px))}
+.project-modal .modal-scroll{display:flex;flex-direction:column;overflow:hidden;padding:0 20px 14px}
+.project-modal .case-study:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0;width:100%;padding:12px 0 0}
+.project-modal .section-head{flex:none;align-items:center;gap:10px;margin-bottom:10px}
+.project-modal .section-head h2{font-size:clamp(22px,2.5vw,34px)}
+.modal-project-grid{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:16px;flex:1;min-height:0}
+.modal-description,.modal-visuals{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin!important}
+.modal-description{padding-right:10px}.modal-visuals{padding-left:12px;border-left:1px solid var(--line)}
+.modal-description .case-intro{margin:0 0 10px;font-size:14px}
+.modal-description .problem-process{margin:10px 0;padding:10px 0}
+.modal-description .process-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.modal-description .process-step p{font-size:13px;line-height:1.5}
+.modal-description .process-step{padding:9px}
+.project-modal #imleader .imleader-credit ul{grid-template-columns:1fr;gap:3px}
+.modal-visuals .project-carousel{margin:0;padding:10px}
+.modal-visuals .carousel-controls{position:sticky;top:0;z-index:2;background:#f5f4ef}
+.project-modal .carousel-track figure img{height:clamp(180px,53dvh,540px);object-fit:contain}
+.project-modal #gongmo-on .gongmo-screens{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.project-modal #gongmo-on .gongmo-screens figure:first-child{grid-column:1/-1}
+.project-modal #gongmo-on .gongmo-screens img{height:auto;max-height:27dvh}
+.project-modal #imleader .imleader-shots img{height:clamp(180px,45dvh,450px)}
+.modal-description::-webkit-scrollbar,.modal-visuals::-webkit-scrollbar{display:block;width:5px}
+.modal-description::-webkit-scrollbar-thumb,.modal-visuals::-webkit-scrollbar-thumb{background:#b4b9af;border-radius:5px}
+@media(max-width:760px){.project-modal{width:calc(100% - 12px);height:calc(100dvh - 16px)}.project-modal .modal-scroll{overflow-y:auto;padding:0 12px 12px}.project-modal .case-study:not([hidden]){flex:none}.project-modal .section-head{align-items:start}.modal-project-grid{display:flex;flex-direction:column;gap:10px}.modal-description,.modal-visuals{overflow:visible;padding:0;border:0}.modal-visuals{order:-1}.project-modal .carousel-track figure img{height:clamp(160px,32dvh,320px)}.project-modal #imleader .imleader-shots img{height:clamp(160px,32dvh,320px)}.project-modal #gongmo-on .gongmo-screens img{max-height:20dvh}.modal-description .process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <!-- 첫 번째 프로젝트는 실제 작업물이며 나머지 카드는 준비 중입니다. -->
@@ -610,11 +636,11 @@ html.project-modal-open,html.project-modal-open body{overflow:hidden!important;o
   </script>
 <script>
 const ids=['architecture','interior','gongmo-on','imleader'];
-const modal=document.createElement('dialog');modal.className='project-modal';modal.setAttribute('aria-label','프로젝트 상세');modal.innerHTML='<div class="modal-toolbar"><span>PROJECT DETAILS</span><button type="button" class="modal-close" aria-label="프로젝트 닫기">닫기 ×</button></div><div class="modal-scroll"></div>';document.body.append(modal);const modalScroll=modal.querySelector('.modal-scroll');ids.forEach(x=>modalScroll.append(document.getElementById(x)));let activeProject='',returnFocus=null;
+const modal=document.createElement('dialog');modal.className='project-modal';modal.setAttribute('aria-label','프로젝트 상세');modal.innerHTML='<div class="modal-toolbar"><span>PROJECT DETAILS</span><button type="button" class="modal-close" aria-label="프로젝트 닫기">닫기 ×</button></div><div class="modal-scroll"></div>';document.body.append(modal);const modalScroll=modal.querySelector('.modal-scroll');ids.forEach(x=>{const section=document.getElementById(x),head=section.querySelector('.section-head'),carousel=section.querySelector('.project-carousel'),left=document.createElement('div'),right=document.createElement('div'),layout=document.createElement('div');left.className='modal-description';right.className='modal-visuals';layout.className='modal-project-grid';Array.from(section.children).forEach(el=>{if(el!==head&&el!==carousel){if(el.matches('a[href="#work"]'))el.remove();else left.append(el)}});right.append(carousel);layout.append(left,right);section.append(layout);modalScroll.append(section)});let activeProject='',returnFocus=null;
 function closeProject(){if(ids.includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search+'#work');showProject();}
-function showProject(){const id=location.hash.slice(1),open=ids.includes(id);ids.forEach(x=>document.getElementById(x).hidden=x!==id);if(open){if(!modal.open){returnFocus=document.activeElement;modal.showModal();document.documentElement.classList.add('project-modal-open');}if(activeProject!==id){modalScroll.scrollTop=0;modal.querySelector('.modal-close').focus({preventScroll:true});}activeProject=id;}else{if(modal.open){modal.close();document.documentElement.classList.remove('project-modal-open');if(returnFocus instanceof HTMLElement)returnFocus.focus({preventScroll:true});}activeProject='';}}
+function showProject(){const id=location.hash.slice(1),open=ids.includes(id);ids.forEach(x=>document.getElementById(x).hidden=x!==id);if(open){if(!modal.open){returnFocus=document.activeElement;modal.showModal();document.documentElement.classList.add('project-modal-open');}if(activeProject!==id){modalScroll.scrollTop=0;modalScroll.querySelectorAll('.modal-description,.modal-visuals').forEach(el=>el.scrollTop=0);modal.querySelector('.modal-close').focus({preventScroll:true});}activeProject=id;}else{if(modal.open){modal.close();document.documentElement.classList.remove('project-modal-open');if(returnFocus instanceof HTMLElement)returnFocus.focus({preventScroll:true});}activeProject='';}}
 modal.querySelector('.modal-close').addEventListener('click',closeProject);modal.addEventListener('cancel',e=>{e.preventDefault();closeProject()});modal.addEventListener('click',e=>{if(e.target===modal)closeProject()});modal.addEventListener('click',e=>{const a=e.target.closest('a[href="#work"]');if(a){e.preventDefault();e.stopPropagation();closeProject();} },true);
-window.addEventListener('hashchange',showProject);showProject();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;const href=a.getAttribute('href');if(!href.startsWith('#')||!ids.includes(href.slice(1)))return;e.preventDefault();if(location.hash!==href)history.pushState(null,'',href);showProject();});window.addEventListener('hashchange',showProject);window.addEventListener('popstate',showProject);showProject();
 document.querySelectorAll('.project-carousel').forEach(c=>{const slides=[...c.querySelectorAll('.detail-slide')],prev=c.querySelector('.prev'),next=c.querySelector('.next');let i=0;function render(){slides.forEach((s,j)=>s.hidden=j!==i);c.querySelector('.slide-count').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');prev.disabled=i===0;next.disabled=i===slides.length-1;}function move(d){i=Math.max(0,Math.min(slides.length-1,i+d));render();}prev.onclick=()=>move(-1);next.onclick=()=>move(1);c.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}});let start=null;c.addEventListener('touchstart',e=>{const t=e.changedTouches[0];start={x:t.clientX,y:t.clientY};},{passive:true});c.addEventListener('touchend',e=>{if(start!==null){const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx>0?-1:1);start=null;}},{passive:true});c.addEventListener('touchcancel',()=>{start=null;},{passive:true});render();});
 </script><script>
 (()=>{const bar=document.createElement('div');bar.className='scroll-progress';bar.setAttribute('aria-hidden','true');document.body.append(bar);const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'};addEventListener('scroll',update,{passive:true});addEventListener('resize',update);addEventListener('hashchange',update);update();
