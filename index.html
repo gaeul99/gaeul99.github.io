@@ -412,6 +412,19 @@ html.project-modal-open,html.project-modal-open body{overflow:hidden!important;o
 @media(max-width:700px){.hero{padding-top:clamp(22px,4svh,36px);padding-bottom:clamp(18px,3svh,28px)}.hero .hero-bottom{margin-top:10px}}
 @media(max-height:680px){.hero{padding-top:20px;padding-bottom:18px}}
 </style>
+<style id="hero-interaction">
+.hero{padding-top:clamp(48px,8svh,92px);padding-bottom:clamp(40px,7svh,80px)}
+.hero .hero-meta{margin-bottom:12px}
+.hero .hero-bottom{margin-top:22px}
+.hero h1{transition:letter-spacing .45s ease,color .35s ease;animation:hero-enter .75s cubic-bezier(.2,.75,.25,1) both}
+.hero .hero-meta{animation:hero-enter .65s ease both}
+.hero .hero-bottom{animation:hero-enter .75s .12s ease both}
+@keyframes hero-enter{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@media(hover:hover) and (pointer:fine){.hero h1:hover{letter-spacing:.035em;color:var(--accent)}}
+@media(max-width:700px){.hero{padding-top:clamp(28px,5svh,46px);padding-bottom:clamp(24px,4svh,38px)}.hero .hero-meta{margin-bottom:8px}.hero .hero-bottom{margin-top:14px}}
+@media(max-height:680px){.hero{padding-top:24px;padding-bottom:22px}.hero .hero-bottom{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.hero h1,.hero .hero-meta,.hero .hero-bottom{animation:none!important;transition:none!important;translate:none!important}}
+</style>
 </head>
 <body>
 <!-- 첫 번째 프로젝트는 실제 작업물이며 나머지 카드는 준비 중입니다. -->
