@@ -441,6 +441,15 @@ html.project-modal-open,html.project-modal-open body{overflow:hidden!important;o
 @keyframes project-backdrop-enter{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#work .project-link,#work .project-preview img,.project-modal,.project-modal::backdrop,.project-modal button{animation:none!important;transition:none!important;transform:none!important}}
 </style>
+<style id="centered-modal-final">
+dialog.project-modal{position:fixed!important;inset:0!important;margin:auto!important;width:min(1440px,94vw)!important;height:92dvh!important;max-width:94vw!important;max-height:92dvh!important;box-sizing:border-box;border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.24)}
+dialog.project-modal:not([open]){display:none!important}
+dialog.project-modal[open]{display:flex!important;flex-direction:column}
+dialog.project-modal::backdrop{background:rgba(24,30,27,.64)}
+dialog.project-modal .modal-toolbar{flex-shrink:0}
+dialog.project-modal .modal-scroll{min-height:0;flex:1}
+@media(max-width:760px){dialog.project-modal{width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;border-radius:10px}}
+</style>
 </head>
 <body>
 <!-- 첫 번째 프로젝트는 실제 작업물이며 나머지 카드는 준비 중입니다. -->
