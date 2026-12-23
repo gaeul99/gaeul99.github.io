@@ -1315,6 +1315,109 @@ html:has(dialog[open]) #snap-scroll { overflow-y: hidden; }
 }
 
 </style>
+<style id="detail-sequence">
+/* Detail projects: independent, viewport-sized chapter reader. */
+html.project-modal-open #snap-scroll { overflow: hidden !important; overscroll-behavior: none; }
+dialog.sequence-modal { --seq-ease:cubic-bezier(.22,1,.36,1); position:fixed; inset:0; margin:auto; width:min(1480px,96vw); max-width:none; height:min(960px,94vh); height:min(960px,94dvh); max-height:none; padding:0; overflow:hidden; border:1px solid #e5e9e6; border-radius:24px; background:#fff; color:#191f28; box-shadow:0 24px 80px #101b1533; font-family:inherit; }
+dialog.sequence-modal:not([open]) {display:none}
+dialog.sequence-modal[open] {display:grid; grid-template-rows:auto minmax(0,1fr) auto; animation:seqOpen .45s var(--seq-ease) both}
+dialog.sequence-modal::backdrop {background:#1c29245e; backdrop-filter:blur(10px); animation:seqBackdrop .35s var(--seq-ease) both}
+@keyframes seqOpen {from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes seqBackdrop {from{opacity:0}to{opacity:1}}
+.seq-header,.seq-footer {display:flex; align-items:center; justify-content:space-between; gap:16px; padding:clamp(12px,2.1vh,22px) clamp(18px,3vw,44px); background:#fff; z-index:3}
+.seq-header {border-bottom:1px solid #edf0ee}
+.seq-heading {min-width:0; display:flex; flex-direction:column; gap:4px; align-items:flex-start}
+.seq-heading h2 {font-size:clamp(19px,2vw,30px); line-height:1.2; letter-spacing:-.045em; font-weight:700; margin:0; overflow-wrap:anywhere}
+.seq-role {font-size:11px; font-weight:650; line-height:1.4; color:#315749; background:#edf3ef; padding:5px 10px; border-radius:999px}
+.sequence-modal button {font:inherit;cursor:pointer;color:inherit}
+.seq-close,.seq-arrow,.seq-image-arrow {display:grid;place-items:center;flex:none;border:1px solid #e1e6e3;background:#f7f9f8;border-radius:50%;width:44px;height:44px;font-size:22px!important;line-height:1;transition:background .3s var(--seq-ease),transform .3s var(--seq-ease),color .3s var(--seq-ease)}
+.seq-close:hover,.seq-arrow:not(:disabled):hover,.seq-image-arrow:not(:disabled):hover {background:#315749;color:white;border-color:#315749}
+.seq-close:active,.seq-arrow:not(:disabled):active,.seq-image-arrow:not(:disabled):active {transform:scale(.95)}
+.sequence-modal button:disabled {opacity:.3;cursor:default}
+.sequence-modal :is(button,a,summary):focus-visible {outline:2px solid #315749;outline-offset:3px}
+.seq-stage {min-width:0;min-height:0;position:relative;isolation:isolate;overflow:hidden;touch-action:auto;overscroll-behavior:contain}
+.seq-page {position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(16px,3vh,36px) clamp(18px,3vw,44px);min-height:0;overflow:hidden; opacity:0; visibility:hidden; pointer-events:none}
+.seq-page.is-current {opacity:1;visibility:visible;pointer-events:auto}
+.seq-page.seq-in {animation:seqIn .58s var(--seq-ease) both}
+.seq-page.seq-out {visibility:visible;animation:seqOut .5s var(--seq-ease) both}
+.seq-page.seq-in .seq-copy {animation:seqCopy .65s var(--seq-ease) both}
+@keyframes seqIn {from{opacity:0;transform:translateY(calc(var(--seq-dir,1)*48px)) scale(.98)}to{opacity:1;transform:none}}
+@keyframes seqOut {from{opacity:1;transform:none}to{opacity:0;transform:translateY(calc(var(--seq-dir,1)*-35px)) scale(.985)}}
+@keyframes seqCopy {from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+.seq-visual {display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;min-width:0;min-height:0;height:100%;max-height:680px;margin:0}
+.seq-image-frame {touch-action:none;position:relative;min-height:0;min-width:0;display:grid;place-items:center;border-radius:20px;background:#f4f7f5;border:1px solid rgba(0,0,0,.055);overflow:hidden;padding:clamp(9px,1.4vw,20px)}
+.seq-image-link {display:grid;place-items:center;width:100%;height:100%;min-height:0;min-width:0;overflow:hidden}
+.seq-image-link img {display:block;min-height:0;max-height:100%;width:100%;height:100%;object-fit:contain;border-radius:8px}
+.seq-image-link img.seq-image-in {animation:seqImage .5s var(--seq-ease) both}
+@keyframes seqImage {from{opacity:.25;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+.seq-gallery {display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:36px}
+.seq-image-caption {font-size:12px;color:#626e68;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.seq-image-controls {display:flex;align-items:center;gap:6px;flex:none}
+.seq-image-controls[hidden]{display:none}
+.seq-image-arrow {width:32px;height:32px;font-size:16px!important}
+.seq-image-count {font-size:11px;font-weight:650;color:#315749;font-variant-numeric:tabular-nums;white-space:nowrap}
+.seq-copy {min-width:0;min-height:0;max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin!important;padding:3px 5px 4px 0}
+.seq-copy::-webkit-scrollbar{display:block!important;width:4px!important}.seq-copy::-webkit-scrollbar-thumb{background:#cbd4ce;border-radius:4px}
+.seq-step {font-size:12px;font-weight:750;color:#315749;letter-spacing:.09em;line-height:1.4;margin:0 0 clamp(9px,1.8vh,18px)}
+.seq-title {font-size:clamp(24px,3vw,44px);line-height:1.2;letter-spacing:-.05em;font-weight:740;margin:0 0 clamp(12px,2vh,22px);word-break:keep-all;overflow-wrap:anywhere}
+.seq-description {font-size:clamp(14px,1.25vw,18px);line-height:1.78;color:#49554f;word-break:keep-all;overflow-wrap:anywhere;margin:0 0 16px}
+.seq-note {margin:12px 0 0;font-size:11px;line-height:1.6;color:#747e77}
+.seq-extra {margin-top:clamp(12px,2.2vh,24px);border-top:1px solid #e7ece8;padding-top:12px}
+.seq-extra summary {cursor:pointer;font-size:13px;font-weight:650;color:#315749;padding:8px 0;list-style-position:inside}
+.seq-extra-content {font-size:13px;line-height:1.65;color:#536057}
+.seq-extra-content h3 {font-size:15px;margin:15px 0 6px;color:#191f28}
+.seq-extra-content h4 {font-size:13px;margin:8px 0 3px;color:#191f28}
+.seq-extra-content p {margin:5px 0 10px;word-break:keep-all;overflow-wrap:anywhere}
+.seq-extra-content :is(.case-columns,.case-metrics,.gongmo-flow,.imleader-stack,.imleader-flow) {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px;margin:9px 0;padding:0}
+.seq-extra-content :is(.case-metric,.gongmo-flow>div,.imleader-stack>div,.imleader-flow>li) {background:#f6f8f6;border:1px solid #e5ebe6;border-radius:10px;padding:9px;list-style:none;display:block}
+.seq-extra-content :is(.case-metric,.gongmo-flow>div,.imleader-stack>div,.imleader-flow>li) strong,.seq-extra-content :is(.gongmo-flow>div,.imleader-stack>div,.imleader-flow>li) span {display:block}
+.seq-extra-content .case-metric strong {font-size:20px;color:#315749}
+.seq-extra-content .spatial-connection {padding:9px;border-radius:8px;margin:10px 0}
+.seq-extra-content .spatial-connection p {font-size:13px}
+.seq-extra-content .case-footnote {font-size:11px;color:#747e77}
+.seq-extra-content .imleader-credit {background:#f6f8f6;padding:10px;border-radius:10px}
+.seq-extra-content .imleader-credit ul {padding-left:20px}
+.seq-extra-content .project-link {display:inline-flex;border:0;border-radius:999px;padding:8px 12px;background:#edf3ef;color:#315749;margin:5px 0;font-size:12px;font-weight:650}
+.seq-footer {border-top:1px solid #edf0ee;gap:clamp(12px,2vw,24px)}
+.seq-progress {display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.seq-count {white-space:nowrap;font-size:13px;color:#315749;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.seq-progress-track {height:4px;width:clamp(55px,10vw,150px);background:#e5ebe7;border-radius:99px;overflow:hidden}
+.seq-progress-fill {height:100%;width:25%;background:#315749;border-radius:99px;transition:width .58s var(--seq-ease)}
+.seq-dots {display:flex;align-items:center;gap:3px}
+.seq-dot {border:0;background:transparent;border-radius:99px;padding:9px 5px;display:grid;place-items:center}
+.seq-dot::before{content:"";width:7px;height:7px;border-radius:99px;background:#c9d2cd;transition:width .38s var(--seq-ease),background .38s var(--seq-ease)}
+.seq-dot[aria-current="step"]::before{width:19px;background:#315749}
+.seq-hint {margin:0;font-size:12px;color:#87928b;text-align:center;white-space:nowrap}
+.seq-arrows {display:flex;align-items:center;gap:8px}
+.seq-arrow {width:42px;height:42px;background:white}
+.seq-arrow:last-child:not(:disabled) {background:#315749;border-color:#315749;color:white}
+@media(max-width:760px) {
+ dialog.sequence-modal {width:100%;height:100vh;height:100dvh;border-radius:0;border:0}
+ .seq-header {padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+ .seq-heading h2 {font-size:clamp(17px,5vw,23px)}
+ .seq-role {font-size:10px;padding:4px 8px}
+ .seq-close {width:40px;height:40px}
+ .seq-page {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(120px,1fr) minmax(0,.84fr);gap:12px;align-items:stretch;padding:12px 16px}
+ .seq-visual {max-height:none;gap:5px}
+ .seq-image-frame{border-radius:16px;padding:8px}
+ .seq-image-caption {font-size:11px}
+ .seq-gallery {min-height:30px}
+ .seq-image-arrow{width:28px;height:28px}
+ .seq-copy {align-self:start;max-height:100%;padding:0 3px 2px 0}
+ .seq-title {font-size:clamp(21px,5.8vw,29px);margin-bottom:8px}
+ .seq-step {font-size:10px;margin-bottom:6px}
+ .seq-description {font-size:13px;line-height:1.65;margin:0 0 8px}
+ .seq-note {margin-top:8px;font-size:10px}
+ .seq-extra {margin-top:8px;padding-top:5px}
+ .seq-extra summary{padding:4px 0;font-size:12px}
+ .seq-footer{padding:9px 16px calc(9px + env(safe-area-inset-bottom,0px));gap:8px}
+ .seq-count{font-size:12px}.seq-progress{gap:8px}.seq-progress-track{width:48px}.seq-dots{gap:1px}.seq-dot{padding:10px 3px}.seq-hint{display:none}.seq-arrow{width:38px;height:38px}
+}
+@media(max-width:360px){.seq-progress-track{display:none}.seq-page{padding-inline:12px}.seq-header,.seq-footer{padding-inline:12px}}
+@media(max-height:480px) and (min-width:761px){dialog.sequence-modal{height:100dvh;width:100vw;border-radius:0}.seq-header,.seq-footer{padding-block:7px}.seq-page{padding-block:9px}.seq-title{font-size:23px}.seq-description{font-size:13px}.seq-step{margin-bottom:5px}.seq-extra{margin-top:8px;padding-top:4px}}
+@media(max-height:560px) and (max-width:760px){.seq-page{grid-template-rows:minmax(90px,.8fr) minmax(0,1fr);padding-block:8px;gap:8px}.seq-header,.seq-footer{padding-block:8px}.seq-visual{gap:3px}.seq-title{font-size:19px}}
+@media(prefers-reduced-motion:reduce){dialog.sequence-modal[open],.seq-page.seq-in,.seq-page.seq-out,.seq-page.seq-in .seq-copy,.seq-image-link img.seq-image-in{animation:none!important}.seq-page.seq-out{visibility:hidden!important}}
+</style>
 </head>
 <body>
 <!-- 기존 프로젝트 및 상세 콘텐츠를 유지한 인터랙티브 포트폴리오. -->
@@ -1609,16 +1712,236 @@ html:has(dialog[open]) #snap-scroll { overflow-y: hidden; }
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 <script>
-const ids=['architecture','interior','gongmo-on','imleader'];
-const modal=document.createElement('dialog');modal.className='project-modal';modal.setAttribute('aria-label','프로젝트 상세');modal.innerHTML='<div class="modal-toolbar"><span>PROJECT DETAILS</span><button type="button" class="modal-close" aria-label="프로젝트 닫기">닫기 ×</button></div><div class="modal-scroll"></div>';document.body.append(modal);const modalScroll=modal.querySelector('.modal-scroll');ids.forEach(x=>{const section=document.getElementById(x),head=section.querySelector('.section-head'),carousel=section.querySelector('.project-carousel'),left=document.createElement('div'),right=document.createElement('div'),layout=document.createElement('div');left.className='modal-description';right.className='modal-visuals';layout.className='modal-project-grid';Array.from(section.children).forEach(el=>{if(el!==head&&el!==carousel){if(el.matches('a[href="#work"]'))el.remove();else left.append(el)}});right.append(carousel);layout.append(left,right);section.append(layout);modalScroll.append(section)});let activeProject='',returnFocus=null;
-function closeProject(){if(ids.includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search+'#work');showProject();}
-function showProject(){const id=location.hash.slice(1),open=ids.includes(id);ids.forEach(x=>document.getElementById(x).hidden=x!==id);if(open){if(!modal.open){returnFocus=document.activeElement;modal.showModal();document.documentElement.classList.add('project-modal-open');}if(activeProject!==id){modalScroll.scrollTop=0;modalScroll.querySelectorAll('.modal-description,.modal-visuals').forEach(el=>el.scrollTop=0);modal.querySelector('.modal-close').focus({preventScroll:true});}activeProject=id;}else{if(modal.open){modal.close();document.documentElement.classList.remove('project-modal-open');if(returnFocus instanceof HTMLElement)returnFocus.focus({preventScroll:true});}activeProject='';}}
-modal.querySelector('.modal-close').addEventListener('click',closeProject);modal.addEventListener('cancel',e=>{e.preventDefault();closeProject()});modal.addEventListener('click',e=>{if(e.target===modal)closeProject()});modal.addEventListener('click',e=>{const a=e.target.closest('a[href="#work"]');if(a){e.preventDefault();e.stopPropagation();closeProject();} },true);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;const href=a.getAttribute('href');if(!href.startsWith('#')||!ids.includes(href.slice(1)))return;e.preventDefault();if(location.hash!==href)history.pushState(null,'',href);showProject();});window.addEventListener('hashchange',showProject);window.addEventListener('popstate',showProject);showProject();
-document.querySelectorAll('.project-carousel').forEach(c=>{const slides=[...c.querySelectorAll('.detail-slide')],prev=c.querySelector('.prev'),next=c.querySelector('.next');let i=0;function render(){slides.forEach((s,j)=>s.hidden=j!==i);c.querySelector('.slide-count').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');prev.disabled=i===0;next.disabled=i===slides.length-1;}function move(d){i=Math.max(0,Math.min(slides.length-1,i+d));render();}prev.onclick=()=>move(-1);next.onclick=()=>move(1);c.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}});let start=null;c.addEventListener('touchstart',e=>{const t=e.changedTouches[0];start={x:t.clientX,y:t.clientY};},{passive:true});c.addEventListener('touchend',e=>{if(start!==null){const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx>0?-1:1);start=null;}},{passive:true});c.addEventListener('touchcancel',()=>{start=null;},{passive:true});render();});
+/* Edit these four chapter arrays to change image lists, titles and descriptions.
+   images are zero-based indices into the original case-study image list;
+   replace an index with {src:"assets/folder/image.jpg",alt:"Caption"} for new media.
+   extras are the original detail-slide indices to retain as expandable reference material. */
+(() => {
+  const projectData = {
+    architecture: {title:'Architecture & Spatial Design',role:'콘셉트 · 공간 기획 · 3D 시각화',slides:[
+      {step:'CONCEPT',title:'하나의 공간, 다양한 경험',images:[0,1],description:'쇼룸·카페·라이브러리처럼 목적이 다른 공간을 하나의 복합문화공간으로 연결하는 것을 설계 과제로 설정했습니다.'},
+      {step:'PLANNING',title:'기능과 동선의 연결',images:[2,3,4],description:'프로그램별 영역을 구분하고 이동 동선을 연결하는 방식으로 조닝과 평면을 구체화했습니다. 아이소메트릭으로 공간의 배치와 연결 관계를 검토했습니다.'},
+      {step:'DETAIL',title:'체험과 전시를 위한 공간',images:[5,6,7,8,9,10],description:'화장품 매장과 쇼룸의 전시 구성 및 제품 진열을 시각화해 공간과 사용 경험의 관계를 살펴봤습니다.'},
+      {step:'OUTCOME',title:'머무르고 경험하는 복합문화공간',images:[11,12,13,14,15],description:'카페와 라이브러리의 다양한 시점을 완성해 복합문화공간의 전체 경험을 설계 결과물로 표현했습니다.'}
+    ]},
+    interior: {title:'Interior Design',role:'공간 구성 · 평면·단면 설계 · 3D 시각화',slides:[
+      {step:'CONCEPT',title:'이용 목적에 맞춘 상업공간',images:[0,1],description:'레스토랑과 피트니스의 서로 다른 이용 목적을 고려해 기능별 공간과 가구 배치를 구성하는 것을 설계 과제로 설정했습니다.'},
+      {step:'PLANNING',title:'공간 구성과 이동 경로 설계',images:[3,4,6,7],description:'운동과 식사 등 주요 활동에 맞춰 평면·단면 설계에 공간의 기능과 이동 경로, 배치를 반영했습니다.'},
+      {step:'DETAIL',title:'레스토랑의 공간 경험',images:[2],description:'레스토랑의 다이닝과 바를 3D로 구체화해 가구 배치, 실내 형태와 공간 구성 관계를 설계 수준에서 검토했습니다.'},
+      {step:'OUTCOME',title:'피트니스 공간의 시각화',images:[5],description:'피트니스의 공간 배치와 실내 3D 시각화를 완성하고 레스토랑과 함께 상업공간 설계 결과물로 구성했습니다.'}
+    ]},
+    'gongmo-on': {title:'공모온 (Gongmo-On)',role:'1인 풀스택 · 서비스 기획 · UX 설계',slides:[
+      {step:'CONCEPT',title:'내 손안의 공모전 내비게이션',images:[0],description:'분산된 공모전 정보와 아이디어의 차별성·적합도 판단 기준 부족을 해결하기 위해 아이디어 탐색부터 출품 준비까지 연결하는 AI 서비스를 기획했습니다.',extras:[1,2]},
+      {step:'USER FLOW',title:'아이디어에서 다음 행동까지',images:[2],description:'직접 아이디어 입력 또는 유형 검사에서 시작해 AI 분석, 공모전 매칭, 출품 준비로 이어지는 사용자 여정을 설계했습니다.',extras:[3,4]},
+      {step:'KEY FEATURES',title:'추천 근거와 탐색을 한 번에',images:[1],description:'실제 공모전 정보를 AI 분석과 분리하고, 적합도와 추천 이유, 분야·연령·접수 상태 필터를 연결했습니다. 관심 목록과 응모 기록, 마감 관리로 준비를 지원합니다.',extras:[5,6]},
+      {step:'OUTCOME',title:'구현과 반복 검증',images:[0,1,2],description:'공모전 DB 351건 자동 수집, AI 분석 응답 시간 약 42% 단축, 프론트·백엔드 자동 테스트 61개를 개발 성과로 확보했습니다.',extras:[7,8]}
+    ]},
+    imleader: {title:'사출반장',role:'팀 프로젝트 · 서비스 기획 · UX 설계 · 프론트엔드',slides:[
+      {step:'CONCEPT',title:'현장 품질 관리의 문제 정의',images:[0],description:'현장 작업자와 관리자가 불량 단서를 찾고 조치 이력과 남은 점검 사항을 다음 근무자에게 전달하도록 설계했습니다.',extras:[1],credit:true},
+      {step:'AI WORKFLOW',title:'근거를 찾아 불량 원인을 조사',images:[3],description:'유사 사례 검색, 증상 체크리스트 분석, 불량 원인 후보 제안을 기획했습니다. 태블릿 AI 채팅 화면과 API를 연결했습니다.',extras:[4]},
+      {step:'COLLABORATION',title:'현장과 관리자를 연결하는 화면',images:[1,2],description:'관리자 일정 상세·품질 리포트 화면을 설계하고 관리자 대시보드, 태블릿 설비 조회·인수인계 화면을 구현·개선했습니다.',extras:[2,7]},
+      {step:'OUTCOME',title:'보고에서 조치 이력까지',images:[4,5],description:'이상 보고, 자동 보고서 생성, PDF 확인과 교대 인수인계를 연결한 팀 서비스를 구현했습니다. 보고 상세·생성 화면 및 날짜 선택 UI를 구현했습니다.',extras:[5,6]}
+    ]}
+  };
+  const ids=Object.keys(projectData), root=document.documentElement;
+  const scroller=document.getElementById('snap-scroll');
+  const source=document.getElementById('case-study-source');
+  const stored=new Map();
+  const pad=n=>String(n).padStart(2,'0');
+  const create=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=text;return el;};
+  ids.forEach(id=>{
+    const section=source.querySelector('#'+id);
+    const images=[...section.querySelectorAll('.carousel-track img')].map(img=>{
+      const figure=img.closest('figure');
+      const caption=figure?.querySelector('figcaption');
+      return {src:img.getAttribute('src'),alt:img.alt,caption:caption?.querySelector('strong')?.textContent||caption?.textContent?.trim()||img.alt,captionFull:caption?.textContent?.trim()||img.alt};
+    });
+    const steps=[...section.querySelectorAll('.process-step')];
+    const details=[...section.querySelectorAll('.carousel-track .detail-slide')];
+    stored.set(id,{section,images,steps,details});
+    if(projectData[id].slides.some(s=>s.images.some(i=>typeof i==='number'&&!images[i]))) throw Error('Invalid chapter image index: '+id);
+  });
+
+  const modal=create('dialog','sequence-modal');
+  modal.setAttribute('aria-labelledby','sequence-title');
+  modal.innerHTML='<div class="seq-header"><div class="seq-heading"><h2 id="sequence-title"></h2><span class="seq-role"></span></div><button type="button" class="seq-close" aria-label="프로젝트 닫기">×</button></div><div class="seq-stage" aria-label="프로젝트 상세 슬라이드"></div><div class="seq-footer"><div class="seq-progress"><span class="seq-count" aria-live="polite" aria-atomic="true"></span><div class="seq-progress-track" role="progressbar" aria-label="슬라이드 진행도" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><div class="seq-progress-fill"></div></div><div class="seq-dots" aria-label="슬라이드 선택"></div></div><p class="seq-hint">스크롤하여 다음 페이지 보기</p><div class="seq-arrows"><button type="button" class="seq-arrow seq-prev" aria-label="이전 슬라이드">←</button><button type="button" class="seq-arrow seq-next" aria-label="다음 슬라이드">→</button></div></div>';
+  document.body.append(modal);
+  const stage=modal.querySelector('.seq-stage'),title=modal.querySelector('#sequence-title'),role=modal.querySelector('.seq-role'),closeButton=modal.querySelector('.seq-close'),count=modal.querySelector('.seq-count'),progress=modal.querySelector('.seq-progress-track'),fill=modal.querySelector('.seq-progress-fill'),dots=modal.querySelector('.seq-dots'),prev=modal.querySelector('.seq-prev'),next=modal.querySelector('.seq-next');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let active='',index=0,pages=[],dotButtons=[],returnFocus=null,restoreY=0,animationTimer,gestureTimer,gestureUsed=false,wheelAccum=0,lockUntil=0,touch=null;
+  const objectURLs=new Map();
+  function originalURL(src){
+    if(!src.startsWith('data:'))return src;
+    if(!objectURLs.has(src)){
+      const [header,base64]=src.split(',',2);
+      const bytes=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+      objectURLs.set(src,URL.createObjectURL(new Blob([bytes],{type:header.match(/^data:([^;]+)/)?.[1]||'image/png'})));
+    }
+    return objectURLs.get(src);
+  }
+  function cloneReference(node){
+    if(!node)return null;
+    const copy=node.cloneNode(true);copy.removeAttribute('hidden');copy.removeAttribute('id');copy.classList.remove('detail-slide','case-block');
+    // Gallery images appear in the visual area; keep the original captions, credits,
+    // diagrams expressed in HTML, metrics and all supporting text here.
+    copy.querySelectorAll('figure').forEach(figure=>{
+      const cap=figure.querySelector('figcaption');if(cap){const p=create('p');p.append(...Array.from(cap.childNodes));figure.replaceWith(p);}else figure.remove();
+    });
+    copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+    return copy;
+  }
+  function makePage(id,slide,i){
+    const data=stored.get(id),el=create('article','seq-page');
+    el.setAttribute('aria-label',pad(i+1)+' / '+pad(projectData[id].slides.length)+' · '+slide.title);
+    el.setAttribute('aria-hidden','true');el.inert=true;
+    const visual=create('figure','seq-visual'),frame=create('div','seq-image-frame'),link=create('a','seq-image-link'),img=create('img'),gallery=create('figcaption','seq-gallery'),caption=create('span','seq-image-caption');
+    link.target='_blank';link.rel='noopener';link.setAttribute('aria-label','현재 이미지 원본 열기 (새 탭)');
+    img.decoding='async';img.loading='lazy';link.append(img);frame.append(link);
+    const controls=create('div','seq-image-controls'),back=create('button','seq-image-arrow','‹'),forward=create('button','seq-image-arrow','›'),imageCount=create('span','seq-image-count');
+    back.type=forward.type='button';back.setAttribute('aria-label','이 챕터의 이전 이미지');forward.setAttribute('aria-label','이 챕터의 다음 이미지');imageCount.setAttribute('aria-live','polite');controls.append(back,imageCount,forward);gallery.append(caption,controls);visual.append(frame,gallery);
+    const media=slide.images.map(m=>typeof m==='number'?data.images[m]:m);
+    let mi=0;
+    function showImage(n,animate=false){
+      mi=Math.max(0,Math.min(media.length-1,n));const m=media[mi];
+      img.src=m.src;img.alt=m.alt||m.caption||slide.title;caption.textContent=m.caption||m.alt||slide.title;
+      link.href=m.src.startsWith('data:')?'#'+id:m.src;link.dataset.imageSrc=m.src;
+      imageCount.textContent=pad(mi+1)+' / '+pad(media.length);back.disabled=mi===0;forward.disabled=mi===media.length-1;
+      if(animate){img.classList.remove('seq-image-in');void img.offsetWidth;img.classList.add('seq-image-in');}
+    }
+    controls.hidden=media.length<2;back.addEventListener('click',()=>showImage(mi-1,true));forward.addEventListener('click',()=>showImage(mi+1,true));
+    link.addEventListener('click',e=>{if(!link.dataset.imageSrc.startsWith('data:'))return;e.preventDefault();open(originalURL(link.dataset.imageSrc),'_blank','noopener');});
+    const copy=create('div','seq-copy');
+    copy.append(create('p','seq-step',pad(i+1)+' / '+slide.step),create('h3','seq-title',slide.title),create('p','seq-description',slide.description));
+    if(i===projectData[id].slides.length-1){
+      const note=data.section.querySelector('.problem-process .case-footnote');if(note)copy.append(create('p','seq-note',note.textContent));
+    }
+    const extra=create('details','seq-extra'),summary=create('summary','','기획 과정 및 추가 자료'),content=create('div','seq-extra-content');
+    if(i===0){
+      content.append(cloneReference(data.section.querySelector('.case-intro')));
+      const site=data.section.querySelector('a[href="https://gaeul99.github.io/gongmo-on/"]');if(site)content.append(cloneReference(site));
+    }
+    const p=data.steps[i];if(p)content.append(cloneReference(p));
+    media.forEach(m=>{if(m.captionFull&&m.captionFull!==m.caption)content.append(create('p','',m.captionFull));});
+    if(slide.credit)content.append(cloneReference(data.section.querySelector('.imleader-credit')));
+    (slide.extras||[]).forEach(n=>{const node=cloneReference(data.details[n]);if(node)content.append(node);});
+    if(id==='imleader'&&i===3){const note=data.section.querySelector(':scope > .case-footnote');if(note)content.append(cloneReference(note));}
+    extra.append(summary,content);copy.append(extra);el.append(visual,copy);
+    showImage(0);
+    return {el,copy,reset:()=>{extra.open=false;copy.scrollTop=0;showImage(0);}};
+  }
+  function build(id){
+    clearTimeout(animationTimer);stage.replaceChildren();dots.replaceChildren();
+    title.textContent=projectData[id].title;role.textContent='ROLE · '+projectData[id].role;
+    pages=projectData[id].slides.map((slide,i)=>makePage(id,slide,i));
+    pages.forEach(p=>stage.append(p.el));
+    dotButtons=pages.map((_,i)=>{const b=create('button','seq-dot');b.type='button';b.setAttribute('aria-label',pad(i+1)+'번 슬라이드');b.addEventListener('click',()=>navigate(i));dots.append(b);return b;});
+    progress.setAttribute('aria-valuemax',String(pages.length));index=0;render(-1);
+  }
+  function render(old){
+    clearTimeout(animationTimer);
+    pages.forEach((p,i)=>{
+      const current=i===index;const leaving=i===old&&old!==index&&!motion.matches;
+      p.el.classList.remove('seq-in','seq-out','is-current');p.el.inert=!current;p.el.setAttribute('aria-hidden',String(!current));
+      if(current){p.el.classList.add('is-current');if(old>=0){void p.el.offsetWidth;p.el.classList.add('seq-in');}}
+      if(leaving)p.el.classList.add('seq-out');
+    });
+    if(old>=0&&old!==index)animationTimer=setTimeout(()=>pages.forEach(p=>p.el.classList.remove('seq-in','seq-out')),650);
+    count.textContent=pad(index+1)+' / '+pad(pages.length);
+    fill.style.width=((index+1)/pages.length*100)+'%';progress.setAttribute('aria-valuenow',String(index+1));
+    dotButtons.forEach((b,i)=>{if(i===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+    prev.disabled=index===0;next.disabled=index===pages.length-1;
+  }
+  function navigate(target,fromGesture=false){
+    if(!modal.open||!pages.length)return false;
+    const n=Math.max(0,Math.min(pages.length-1,target));
+    if(n===index||fromGesture&&performance.now()<lockUntil)return false;
+    const old=index;const focusInOld=pages[old].el.contains(document.activeElement);
+    index=n;stage.style.setProperty('--seq-dir',n>old?'1':'-1');pages[n].reset();render(old);
+    lockUntil=performance.now()+600;
+    if(focusInOld)dotButtons[n].focus({preventScroll:true});
+    return true;
+  }
+  prev.addEventListener('click',()=>navigate(index-1));next.addEventListener('click',()=>navigate(index+1));
+
+  // A gesture can advance only once. The quiet-period latch also suppresses
+  // inertial trackpad events that continue after the 600 ms cooldown.
+  function resetGesture(){clearTimeout(gestureTimer);gestureUsed=false;wheelAccum=0;lockUntil=0;touch=null;}
+  function scrollableCopy(target,dy){
+    const copy=target.closest?.('.seq-copy');
+    if(!copy||copy.scrollHeight<=copy.clientHeight+3)return false;
+    return dy>0?copy.scrollTop+copy.clientHeight<copy.scrollHeight-2:copy.scrollTop>2;
+  }
+  modal.addEventListener('wheel',e=>{
+    if(!modal.open||e.ctrlKey)return; // retain browser zoom gestures
+    const unit=e.deltaMode===1?16:e.deltaMode===2?stage.clientHeight:1;
+    const dy=(Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX)*unit;
+    if(!dy)return;
+    // Expanded references and exceptional small-screen text overflow remain readable.
+    if(scrollableCopy(e.target,dy)){gestureUsed=true;clearTimeout(gestureTimer);gestureTimer=setTimeout(()=>{gestureUsed=false;wheelAccum=0},180);return;}
+    e.preventDefault();
+    clearTimeout(gestureTimer);gestureTimer=setTimeout(()=>{gestureUsed=false;wheelAccum=0},180);
+    if(gestureUsed)return;
+    if(performance.now()<lockUntil){gestureUsed=true;return;}
+    if(wheelAccum&&Math.sign(wheelAccum)!==Math.sign(dy))wheelAccum=0;
+    wheelAccum+=dy;
+    if(Math.abs(wheelAccum)<24)return;
+    gestureUsed=true;navigate(index+(wheelAccum>0?1:-1),true);wheelAccum=0;
+  },{passive:false});
+  stage.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1){touch=null;return;}
+    const t=e.touches[0];touch={x:t.clientX,y:t.clientY,target:e.target,consumed:false};
+  },{passive:true});
+  stage.addEventListener('touchmove',e=>{
+    if(!touch||e.touches.length!==1)return;
+    const t=e.touches[0],dx=touch.x-t.clientX,dy=touch.y-t.clientY;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<12)return;
+    if(Math.abs(dy)>=Math.abs(dx)&&scrollableCopy(touch.target,dy)){touch.consumed=true;return;}
+    if(!touch.consumed&&e.cancelable)e.preventDefault();
+  },{passive:false});
+  stage.addEventListener('touchend',e=>{
+    if(!touch)return;const start=touch;touch=null;if(start.consumed||e.changedTouches.length!==1)return;
+    const t=e.changedTouches[0],dx=start.x-t.clientX,dy=start.y-t.clientY,d=Math.abs(dy)>=Math.abs(dx)?dy:dx;
+    if(Math.abs(d)>=46){if(e.cancelable)e.preventDefault();navigate(index+(d>0?1:-1),true);}
+  },{passive:false});
+  stage.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
+  modal.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','PageUp','PageDown','Home','End'].includes(e.key)){
+      e.preventDefault();if(e.repeat)return;
+      if(e.key==='Home')navigate(0);else if(e.key==='End')navigate(pages.length-1);
+      else navigate(index+(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)?-1:1),true);
+    }
+  });
+  function closeProject(){
+    if(ids.includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search+'#work');
+    showProject();
+  }
+  function showProject(){
+    const id=location.hash.slice(1);
+    if(ids.includes(id)){
+      if(!modal.open){returnFocus=document.activeElement;restoreY=scroller.scrollTop;root.classList.add('project-modal-open');modal.showModal();}
+      if(active!==id){active=id;resetGesture();build(id);closeButton.focus({preventScroll:true});}
+    }else if(modal.open){
+      clearTimeout(animationTimer);resetGesture();modal.close();root.classList.remove('project-modal-open');active='';
+      scroller.scrollTo({top:restoreY,behavior:'instant'});
+      if(returnFocus instanceof HTMLElement&&returnFocus.isConnected)returnFocus.focus({preventScroll:true});
+      returnFocus=null;
+    }
+  }
+  closeButton.addEventListener('click',closeProject);
+  modal.addEventListener('cancel',e=>{e.preventDefault();closeProject();});
+  modal.addEventListener('click',e=>{if(e.target===modal)closeProject();});
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+    const href=a.getAttribute('href');if(!href.startsWith('#')||!ids.includes(href.slice(1)))return;
+    e.preventDefault();if(location.hash!==href)history.pushState(null,'',href);showProject();
+  });
+  addEventListener('hashchange',showProject);addEventListener('popstate',showProject);
+  showProject();
+})();
 </script><script>
 (()=>{const bar=document.createElement('div');bar.className='scroll-progress';bar.setAttribute('aria-hidden','true');document.body.append(bar);
-document.querySelectorAll('.project-carousel').forEach(c=>{const progress=document.createElement('div');progress.className='carousel-progress';progress.setAttribute('aria-hidden','true');const fill=document.createElement('span');progress.append(fill);c.querySelector('.carousel-controls').after(progress);const count=c.querySelector('.slide-count');count.setAttribute('aria-live','polite');const refresh=()=>{const [i,n]=count.textContent.split('/').map(Number);fill.style.width=(i/n*100)+'%'};new MutationObserver(refresh).observe(count,{childList:true,characterData:true,subtree:true});refresh()});})();
+})();
 </script>
 <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
 <script>
